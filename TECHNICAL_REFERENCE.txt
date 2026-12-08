@@ -1,0 +1,21 @@
+Technical reference | v1.0.0
+
+Runtime code and signature data are unchanged from tested v0.3.0. See BUILD_RELEASE.md for current build instructions.
+
+SUPPORTED PROFILES (embedded)
+- Nexus 1.5.1, upstream run 47793323634, commit 34a480beb4d87a9227e2e6c16fbd6727ff00afbb; hash 2bdec8e7dfc29b280d95379bc91ecf1e13ea9229321be72f71d8c111e916618e.
+- Later upstream Actions development build run 47875618646, commit 57423fe8a4e3ed3796d906f23883b2cbea490e05; hash c22839760fcb9e957550f14bf1e2e2b5929e72ab0373f24bdd69d305e30a1bdd. Not claimed to be a Nexus release. This build was checked offline against matching PDB and relevant source; not hardware-tested. Do not replace your working Nexus install just to test it.
+
+AUTOMATIC SIGNATURE FALLBACK (NEW)
+Normal production resolution: exact built-in SHA256 profile -> exact trusted external profile -> automatic conservative signature match -> inactive if rejected. No PDB or extra profiles are necessary for automatic matches. Unknown builds must pass full normalized SHA256 procedure signatures for all nine existing targets PLUS the Tick caller, exact unwind range topology, 998 relative reference checks (371 target groups), stable reference fingerprints, and cross-function links. The small Any accessor must uniquely resolve to the same held-button state as the other procedures. Only instruction-decoded relative displacements and 19 source-verified logging line-number immediates are normalized. Input and holster hooks still activate as a group; the existing glyph hook behavior is unchanged. Unknown-build matches also require full procedure bytes in live executable memory to match the scanned file snapshot and live unwind validation before hook installation.
+This is intentionally conservative. Even an unrelated code change in Tick, a changed helper, changed ABI, changed compiler, different reference topology, or a preexisting hook can cause rejection. Matching these signatures is not proof that all other upstream behavior is unchanged. This is not universal future compatibility. Use an exact, reviewed profile or update the scanner after manual review if rejected. Do not weaken signatures to force a match. No live switching, no automatic downloads, no original DLL changes.
+
+UPDATE WORKFLOW
+Trusted external profiles remain supported: Data\SFSE\Plugins\SAD_StarPhoneCompatibility\<SHA256>.targets. To generate a new reviewed profile, obtain original matching upstream DLL + full PDB, review relevant functions and caller behavior against the last reviewed source, then run:
+   py -3 .\profile_tool.py --reference "C:\reference\PhoneTest.dll" --target "C:\installed-original\PhoneTest.dll" --reviewed-source
+The target is optional; if supplied it must match reference byte for byte. Do not install untrusted profiles or guess offsets. signature_tool.py reproduces the signature data from the two exact reviewed reference DLL/PDB pairs, with LLVM llvm-objdump on PATH. It intentionally refuses other input hashes; generating a new signature set requires independent source/disassembly review. It records normalized SHA256 digests, reference metadata and small reference fingerprints, not full upstream procedure bodies. No upstream DLL or PDB is distributed here.
+
+VALIDATION
+The three original binaries passed offline scanning and mutation/ambiguity rejection again during v1.0.0 source preparation. Mapping, gesture, and profile tests also passed. The v0.3.0 forced-scan build passed all 13 user-reported in-game tests; the v1.0.0 production-mode Windows build and smoke test remain pending.
+
+Development-only --signature_scan_test=y is retained for scanner testing. Do not distribute a build using that setting.

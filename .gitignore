@@ -1,0 +1,10 @@
+.xmake/
+build/
+dist/
+release-work/
+__pycache__/
+*.pyc
+*.dll
+*.pdb
+*.lib
+*.exp

@@ -1,0 +1,31 @@
+FILE NAME
+StarPhone Pro Max - Native DualSense Compatibility Patch
+
+CATEGORY
+Optional Files
+
+VERSION
+1.0.0
+
+FILE DESCRIPTION
+Standalone native DualSense compatibility for StarPhone Pro Max. Corrects controller mappings, adds monochrome PlayStation button prompts, and preserves hold-to-open. SAD is NOT required for USB. Bluetooth requires SAD. Requires StarPhone Pro Max and SFSE.
+
+MOD PAGE SECTION
+StarPhone Pro Max - Native DualSense Compatibility Patch
+
+This optional standalone SFSE plugin corrects the native DualSense button mappings used by StarPhone Pro Max, adds monochrome PlayStation button prompts, and includes a weapon holstering guard to preserve natural hold-to-open behavior.
+
+Starfield Advanced DualSense (SAD) is NOT required for native USB operation. The patch is hosted here for convenience and is independent of the main SAD DLL. Bluetooth requires SAD to supply native-style DualSense input to Starfield.
+
+Install StarPhone Pro Max (https://www.nexusmods.com/starfield/mods/18959) and SFSE first, then install this patch as a separate mod. The original StarPhone DLL remains untouched. No configuration or flag file is required. Connect your controller before launching the game. Restart Starfield when changing controller families or emulation modes.
+
+Tested on StarPhone Pro Max 1.5.1 with DualSense Edge USB (with and without SAD), Bluetooth through SAD, and DSX Xbox 360 emulation. Standard DualSense is supported by detection but has not been independently hardware-tested. Physical Xbox hardware has not been independently tested. Compatible future StarPhone builds may be recognized automatically; substantial upstream changes can require a new compatibility update. Unsupported builds are left untouched.
+
+Credit: Stevenzsc for StarPhone Pro Max. Independent compatibility patch by VexenDeimos.
+
+INITIAL RELEASE CHANGELOG
+- Corrected native DualSense button mappings and D-pad navigation.
+- Added monochrome PlayStation button glyphs while preserving keyboard and Xbox prompts.
+- Preserved natural hold-to-open with a weapon holstering transition guard.
+- Added automatic recognition of compatible StarPhone updates, with conservative rejection of unknown incompatible builds.
+- No replacement of the original StarPhone DLL; no SAD dependency for USB.
