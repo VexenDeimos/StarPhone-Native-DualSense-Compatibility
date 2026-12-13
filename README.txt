@@ -1,5 +1,5 @@
 StarPhone Pro Max - Native DualSense Compatibility Patch
-Version 1.0.0 | VexenDeimos
+Version 1.0.1 | VexenDeimos
 
 SAD IS NOT REQUIRED FOR NATIVE USB OPERATION.
 This standalone SFSE plugin is hosted on the Starfield Advanced DualSense (SAD)
@@ -33,11 +33,14 @@ FEATURES
 - Known-build profiles plus conservative automatic signature fallback for updates.
 
 COMPATIBILITY / LIMITATIONS
+Version 1.0.1 passed native USB, Bluetooth through SAD, and DSX Xbox 360 emulation testing. Detection
+remains bounded to SFSE startup; hot-swapping controller families is unsupported.
 Nexus StarPhone Pro Max 1.5.1 was tested in-game on DualSense Edge over USB
 (with and without SAD), Bluetooth (with SAD), and DSX Xbox 360 emulation.
 Standard DualSense and physical Xbox hardware have not been independently tested.
-Controller family is detected once at startup. Restart Starfield before changing
-controller family or emulation mode. If Sony and XInput devices are both detected,
+Controller detection retries at later SFSE startup stages if no Sony or XInput
+controller is detected. Once a family decision is made, it remains fixed for
+the session. Restart Starfield before changing controller family or emulation mode. If Sony and XInput devices are both detected,
 or controller detection is inconclusive, the patch defaults to original behavior.
 Bluetooth without SAD is not supported by Starfield's native DualSense input path.
 Future StarPhone releases are not guaranteed compatible. Unknown builds must pass

@@ -16,6 +16,7 @@
 #include <fstream>
 #include <vector>
 #include "Mapping.h"
+#include "StartupDetection.h"
 #include "GestureGate.h"
 #include "Profile.h"
 #include "targets.h"
@@ -221,12 +222,7 @@ void keyCapHook(Canvas& c,int x,int y,int w,int h,const char* key,float px,int d
 template<class F> bool create(void* address,F detour,F& original) {
     return address&&MH_CreateHook(address,reinterpret_cast<void*>(detour),reinterpret_cast<void**>(&original))==MH_OK;
 }
-void install() {
-    auto mod=GetModuleHandleW(L"PhoneTest.dll");
-    if(!mod){REX::WARN("StarPhone compatibility: PhoneTest.dll absent; inactive");return;}
-    const bool sony=sonyPresent(), xbox=xinputPresentOrUnknown();
-    REX::INFO("StarPhone compatibility: controller detection Sony={} XInput-present-or-unknown={}",sony,xbox);
-    if(!sony||xbox){REX::INFO("StarPhone compatibility: passthrough (no hooks installed); restart when changing controller family");return;}
+void install(HMODULE mod) {
     wchar_t path[32768]{}; auto len=GetModuleFileNameW(mod,path,32768);
     compat::Hash sha{};compat::Profile profile{};std::vector<unsigned char> bytes;
     if(!len||len>=32768||!snapshot(path,bytes,sha)){REX::WARN("StarPhone compatibility: could not read/hash PhoneTest.dll; no hooks installed");return;}
@@ -276,8 +272,37 @@ void install() {
     glyphReady.store(true,std::memory_order_release);
     REX::INFO("StarPhone compatibility: monochrome DualSense glyph hook ACTIVE");
 }
+compat::StartupDetection startupDetection;
+unsigned seenStartupStages=0;
 void message(SFSE::MessagingInterface::Message* msg) {
-    if(msg&&msg->type==SFSE::MessagingInterface::kPostLoad){try{install();}catch(...){REX::ERROR("StarPhone compatibility: setup exception");}}
+    if(!msg||startupDetection.finished)return;
+    using M=SFSE::MessagingInterface;
+    unsigned stage=0;
+    const char* name=nullptr;
+    switch(msg->type){
+        case M::kPostLoad: stage=1;name="PostLoad";break;
+        case M::kPostPostLoad: stage=2;name="PostPostLoad";break;
+        case M::kPostDataLoad: stage=4;name="PostDataLoad";break;
+        case M::kPostPostDataLoad: stage=8;name="PostPostDataLoad";break;
+        default:return;
+    }
+    if(seenStartupStages&stage)return;
+    seenStartupStages|=stage;
+    try{
+        auto mod=GetModuleHandleW(L"PhoneTest.dll");
+        if(!mod){startupDetection.finished=true;REX::WARN("StarPhone compatibility: PhoneTest.dll absent; inactive");return;}
+        const bool sony=sonyPresent(),xbox=xinputPresentOrUnknown();
+        const auto decision=startupDetection.observe(sony,xbox,stage==8);
+        REX::INFO("StarPhone compatibility: controller detection stage={} attempt={} Sony={} XInput-present-or-unknown={}",name,startupDetection.attempts,sony,xbox);
+        switch(decision){
+            case compat::StartupDecision::Wait:
+                REX::INFO("StarPhone compatibility: no native controller detected yet; retry at next SFSE startup stage");return;
+            case compat::StartupDecision::InstallNative: install(mod);return;
+            case compat::StartupDecision::Passthrough:
+                REX::INFO("StarPhone compatibility: passthrough (no hooks installed); restart when changing controller family");return;
+            default:return;
+        }
+    }catch(...){startupDetection.finished=true;REX::ERROR("StarPhone compatibility: setup exception; no retry");}
 }
 }
 SFSE_PLUGIN_LOAD(const SFSE::LoadInterface* sfse) {

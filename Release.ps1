@@ -3,7 +3,7 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Build','Package')][string]$Action)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$version = '1.0.0'
+$version = '1.0.1'
 $target = 'SAD_StarPhoneCompatibility'
 $dll = Join-Path $root 'build\windows\x64\releasedbg\SAD_StarPhoneCompatibility.dll'
 $work = Join-Path $root 'release-work'

@@ -5,7 +5,7 @@ CATEGORY
 Optional Files
 
 VERSION
-1.0.0
+1.0.1
 
 FILE DESCRIPTION
 Standalone native DualSense compatibility for StarPhone Pro Max. Corrects controller mappings, adds monochrome PlayStation button prompts, and preserves hold-to-open. SAD is NOT required for USB. Bluetooth requires SAD. Requires StarPhone Pro Max and SFSE.
@@ -29,3 +29,7 @@ INITIAL RELEASE CHANGELOG
 - Preserved natural hold-to-open with a weapon holstering transition guard.
 - Added automatic recognition of compatible StarPhone updates, with conservative rejection of unknown incompatible builds.
 - No replacement of the original StarPhone DLL; no SAD dependency for USB.
+
+V1.0.1 CHANGELOG
+- Retry native DualSense detection at later SFSE startup stages when neither Sony nor XInput is detected initially.
+- Preserve conservative XInput passthrough and all existing mapping, glyph and holster behavior.
