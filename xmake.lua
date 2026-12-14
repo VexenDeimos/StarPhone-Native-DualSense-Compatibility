@@ -1,5 +1,5 @@
 set_project("SADStarPhoneCompatibility")
-set_version("1.0.1")
+set_version("1.0.2")
 set_languages("c++23")
 add_rules("mode.debug", "mode.releasedbg")
 -- Reuse the already initialized CommonLibSF checkout. No StarPhone source is compiled here.
@@ -31,3 +31,10 @@ target("starphone-startup-tests")
     set_default(false)
     add_files("tests/startup_detection.cpp")
     add_includedirs("src")
+
+target("starphone-profile-tests")
+    set_kind("binary")
+    set_rundir("$(projectdir)")
+    set_default(false)
+    add_files("tests/profile.cpp")
+    add_includedirs("src", "generated")

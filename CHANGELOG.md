@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2
+
+- Add StarPhone Pro Max 1.5.2 exact-hash profile, validated with the v1.0.1 DLL.
+- Retain both earlier profiles, conservative fallback, and runtime hooks unchanged.
+- Production build smoke test passed.
+
+## 1.0.1
+
+- Bounded controller-detection retries during SFSE startup; existing functionality retained.
+
 ## 1.0.0 - Initial public release candidate
 
 - Standalone native DualSense compatibility for StarPhone Pro Max; no main SAD dependency for USB.

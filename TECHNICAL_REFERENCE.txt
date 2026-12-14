@@ -1,8 +1,9 @@
-Technical reference | v1.0.0
+Technical reference | v1.0.2
 
-Runtime code and signature data are unchanged from tested v0.3.0. See BUILD_RELEASE.md for current build instructions.
+The v1.0.2 runtime code and automatic signature data are unchanged from v1.0.1. See BUILD_RELEASE.md for current build instructions.
 
 SUPPORTED PROFILES (embedded)
+- Nexus 1.5.2; SHA256 393effa2370a6f3456e2ca34aff7e71fbf5b77fd830bc70c636d10c038f61146; image size 0x32F000. Nine normalized procedure signatures, 118 reference relationships and 68 target groups checked offline; three helper fingerprints changed and required review. Tick changed, so the existing automatic fallback was not relaxed. No matching PDB was available. The exact profile passed eight in-game checks with v1.0.1.
 - Nexus 1.5.1, upstream run 47793323634, commit 34a480beb4d87a9227e2e6c16fbd6727ff00afbb; hash 2bdec8e7dfc29b280d95379bc91ecf1e13ea9229321be72f71d8c111e916618e.
 - Later upstream Actions development build run 47875618646, commit 57423fe8a4e3ed3796d906f23883b2cbea490e05; hash c22839760fcb9e957550f14bf1e2e2b5929e72ab0373f24bdd69d305e30a1bdd. Not claimed to be a Nexus release. This build was checked offline against matching PDB and relevant source; not hardware-tested. Do not replace your working Nexus install just to test it.
 
