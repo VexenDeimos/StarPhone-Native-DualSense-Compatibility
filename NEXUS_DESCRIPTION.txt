@@ -5,10 +5,10 @@ CATEGORY
 Optional Files
 
 VERSION
-1.0.2
+1.0.3
 
 FILE DESCRIPTION
-Adds StarPhone Pro Max 1.5.2 support while retaining 1.5.1 compatibility, native DualSense mappings, PlayStation glyphs and hold-to-open holster protection. SAD is not required for USB; Bluetooth requires SAD. Requires StarPhone Pro Max and SFSE.
+Native DualSense and DualSense Edge support for StarPhone Pro Max 1.5.4, 1.5.2 and 1.5.1. SAD is optional for USB and required for Bluetooth.
 
 MOD PAGE SECTION
 StarPhone Pro Max - Native DualSense Compatibility Patch
@@ -17,9 +17,9 @@ This optional standalone SFSE plugin corrects the native DualSense button mappin
 
 Starfield Advanced DualSense (SAD) is NOT required for native USB operation. The patch is hosted here for convenience and is independent of the main SAD DLL. Bluetooth requires SAD to supply native-style DualSense input to Starfield.
 
-Install StarPhone Pro Max (https://www.nexusmods.com/starfield/mods/18959) and SFSE first, then install this patch as a separate mod. The original StarPhone DLL remains untouched. No configuration or flag file is required. Connect your controller before launching the game. Restart Starfield when changing controller families or emulation modes.
+Install the compatibility patch as a separate mod. It leaves the original StarPhone files untouched. Connect your controller before launching Starfield. Check the file description for supported versions.
 
-Tested on StarPhone Pro Max 1.5.1 with DualSense Edge USB (with and without SAD), Bluetooth through SAD, and DSX Xbox 360 emulation. Standard DualSense is supported by detection but has not been independently hardware-tested. Physical Xbox hardware has not been independently tested. Compatible future StarPhone builds may be recognized automatically; substantial upstream changes can require a new compatibility update. Unsupported builds are left untouched.
+Upstream mod: https://www.nexusmods.com/starfield/mods/18959
 
 Credit: Stevenzsc for StarPhone Pro Max. Independent compatibility patch by VexenDeimos.
 

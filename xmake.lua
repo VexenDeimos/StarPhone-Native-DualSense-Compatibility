@@ -1,5 +1,5 @@
 set_project("SADStarPhoneCompatibility")
-set_version("1.0.2")
+set_version("1.0.3")
 set_languages("c++23")
 add_rules("mode.debug", "mode.releasedbg")
 -- Reuse the already initialized CommonLibSF checkout. No StarPhone source is compiled here.
@@ -11,6 +11,8 @@ option("signature_scan_test")
     set_description("Development only: bypass exact profiles to exercise the signature fallback")
 option_end()
 target("SAD_StarPhoneCompatibility")
+    set_version("1.0.3")
+    set_values("commonlib.plugin.install", false)
     add_rules("commonlibsf.plugin", {
         name = "SAD_StarPhoneCompatibility",
         author = "VexenDeimos",

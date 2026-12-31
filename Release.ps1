@@ -3,7 +3,7 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Build','Package')][string]$Action)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$version = '1.0.2'
+$version = '1.0.3'
 $target = 'SAD_StarPhoneCompatibility'
 $dll = Join-Path $root 'build\windows\x64\releasedbg\SAD_StarPhoneCompatibility.dll'
 $work = Join-Path $root 'release-work'
@@ -21,8 +21,19 @@ try {
         New-Item -ItemType Directory -Force -Path $work | Out-Null
         if (Test-Path $receipt) { Remove-Item -LiteralPath $receipt -Force }
         Invoke-Xmake -Arguments @('config','-c','-y','--mode=releasedbg','--toolchain=msvc','--signature_scan_test=n')
+        foreach ($test in 'starphone-profile-tests','starphone-startup-tests') {
+            Invoke-Xmake -Arguments @('build','-y',$test)
+            Invoke-Xmake -Arguments @('run',$test)
+        }
         Invoke-Xmake -Arguments @('build','-r','-y',$target)
         if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { throw "Expected release DLL not found: $dll" }
+        $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($dll)
+        $actualFile = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart).$($info.FilePrivatePart)"
+        $actualProduct = "$($info.ProductMajorPart).$($info.ProductMinorPart).$($info.ProductBuildPart).$($info.ProductPrivatePart)"
+        if ($actualFile -ne "${version}.0" -or $actualProduct -ne "${version}.0") {
+            throw "Unexpected DLL version. File $actualFile, Product $actualProduct, expected ${version}.0."
+        }
+        Write-Host "PASS  File and product versions $actualFile"
         $hash = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant()
         [ordered]@{version=$version; signature_scan_test=$false; sha256=$hash; dll=$dll; builtUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding UTF8
         Write-Host "Production DLL built: $dll"

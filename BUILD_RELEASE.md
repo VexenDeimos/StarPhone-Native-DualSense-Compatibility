@@ -1,26 +1,24 @@
-# Build and release StarPhone Compatibility v1.0.2
+# StarPhone compatibility patch v1.0.3
 
-Use PowerShell 7 and the existing xmake/MSVC setup. The initialized CommonLibSF checkout remains at `../starfield-phone/plugin/lib/commonlibsf`. Back up the v1.0.1 DLL and source before applying the source update.
+## Build the DLL
 
-## 1. Production build
+Extract the archive into `C:\Projects\Starfield`. It creates `StarPhoneCompatibility_Latest` with all the patch source files and the built-in StarPhone Pro Max 1.5.4 profile. Keep the original project separate.
+
+Use xmake and MSVC with your existing CommonLibSF checkout at `C:\Projects\Starfield\starfield-phone\plugin\lib\commonlibsf`. The build reads that dependency directly. It does not use the previous patch directory.
 
 ```powershell
-Set-Location C:\Projects\Starfield\StarPhoneCompatibility
-$ErrorActionPreference = 'Stop'
-$PSNativeCommandUseErrorActionPreference = $true
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\Release.ps1 -Action Build
-xmake build starphone-profile-tests
-xmake run starphone-profile-tests
-xmake build starphone-startup-tests
-xmake run starphone-startup-tests
+Set-Location "C:\Projects\Starfield\StarPhoneCompatibility_Latest"
+.\Release.ps1 -Action Build
 ```
 
-The build script disables forced signature scanning and records the exact DLL hash. Output: `build\windows\x64\releasedbg\SAD_StarPhoneCompatibility.dll`.
+This runs the profile and startup tests, disables forced scanning, compiles the plugin, checks both Windows version fields for 1.0.3.0 and prints the DLL path and SHA256. The build receipt identifies the exact binary. Keep that binary for the release once tested.
 
-## 2. Test embedded profile
+## Test with StarPhone 1.5.4
 
-Disable the temporary 1.5.2 external-profile mod. Leave original StarPhone installed. Replace only our compatibility DLL in the separate compatibility mod. Restart with native DualSense USB connected. Confirm v1.0.2.0, matched **built-in profile**, input hook, holster guard and glyph hook ACTIVE in the log. Check hold Down, Cross/Circle, D-pad navigation, drawn-weapon close/redraw and F7. Do not package until these pass. The external-profile run passed eight checks; the rebuilt DLL passed the final smoke test. Bluetooth and SAD-off tests for 1.5.2 are not separately documented.
+In MO2, keep StarPhone enabled. Disable the temporary 1.5.4 external profile if you tried it. Replace only the old compatibility DLL in its own mod with `build\windows\x64\releasedbg\SAD_StarPhoneCompatibility.dll`, under `SFSE\Plugins`. Keep the current PhoneTest.ini and controller opening gesture.
 
-## 3. Release
+Connect the pad before launching. In SAD_StarPhoneCompatibility.log, check for `matched built-in profile fc9744cf` and ACTIVE for input, holster protection and glyphs. Check opening with a weapon drawn, navigation, Cross, Circle, weapon redraw and keyboard prompt switching. Test Bluetooth through SAD. No other StarPhone files belong in the patch archive.
 
-Manually package the validated DLL at `SFSE\Plugins\SAD_StarPhoneCompatibility.dll` (README optional), or use the existing `Release.ps1 -Action Package` if desired. Do not include the original upstream DLL, the temporary profile, or development files. Keep 1.5.1 support and publish as v1.0.2 only after final verification.
+## Optional external test profile
+
+If testing with the older v1.0.2 patch DLL, the exact 1.5.4 profile can be installed in a separate mod under `SFSE\Plugins\SAD_StarPhoneCompatibility\`. The log will say `matched external profile fc9744cf`. The v1.0.3 DLL includes the same profile.
